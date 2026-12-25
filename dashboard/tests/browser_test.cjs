@@ -1,0 +1,47 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+(async()=>{
+ fs.mkdirSync(__dirname+'/artifacts',{recursive:true});
+ const browser=await chromium.launch({channel:'msedge',headless:true});
+ try{
+  const context=await browser.newContext({viewport:{width:1280,height:900},acceptDownloads:true});
+  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.route('https://*.tile.openstreetmap.org/**',r=>r.abort());
+  await page.goto('http://127.0.0.1:18765/dashboard/');
+  await page.locator('#adminToken').fill('bad');await page.locator('#loginForm button').click();
+  await page.waitForFunction(()=>document.querySelector('#loginError').textContent.includes('inválida'));
+  await page.locator('#adminToken').fill('UI-TEST-ONLY-'+'x'.repeat(40));await page.locator('#loginForm button').click();
+  await page.locator('.device').waitFor();assert.equal(await page.locator('.device img').count(),0);
+  assert.equal(await page.evaluate(()=>!!window.injected),false);
+  await page.locator('.device').click();
+  await page.waitForFunction(()=>document.querySelector('#historyStatus').textContent.includes('2305 posiciones · historial completo'),null,{timeout:30000});
+  assert.equal((await page.locator('#alerts').textContent()).includes('Batería baja'),false);
+  const downloadPromise=page.waitForEvent('download');await page.locator('#export').click();const download=await downloadPromise;
+  const file=await download.path();const csv=fs.readFileSync(file,'utf8');assert.equal(csv.split('\r\n').length,2306);
+  await page.locator('#play').click();await page.waitForFunction(()=>Number(document.querySelector('#slider').value)>0);await page.locator('#play').click();
+  await page.locator('#profileDetails summary').click();
+  await page.locator('#profileName').fill('Equipo 01');
+  await page.locator('#profileTechnician').fill('<img src=x onerror="window.profileInjected=true">');
+  await page.locator('#profileArea').fill('SOPORTE');
+  await page.locator('#profilePlate').fill('PRUEBA-01');
+  await page.locator('#profileExternalId').fill('42');
+  await page.locator('#profileSave').click();
+  await page.waitForFunction(()=>document.querySelector('#profileStatus').textContent==='Asignación guardada');
+  assert.equal(await page.locator('.device img').count(),0);
+  assert.equal(await page.evaluate(()=>!!window.profileInjected),false);
+  assert.equal(await page.locator('#countTotal').textContent(),'1');
+  await page.locator('#profileDetails summary').click();
+  await page.locator('#search').fill('NO_MATCH');assert.equal(await page.locator('.device').count(),0);
+  await page.locator('#search').fill('PRUEBA-01');assert.equal(await page.locator('.device').count(),1);
+  await page.locator('#areaFilter').selectOption('SOPORTE');assert.equal(await page.locator('.device').count(),1);
+  await page.locator('.device').click();
+  await page.waitForFunction(()=>document.querySelector('#historyStatus').textContent.includes('2305 posiciones'));
+  await page.screenshot({path:__dirname+'/artifacts/dashboard-desktop.png',fullPage:true});
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+  await page.screenshot({path:__dirname+'/artifacts/dashboard-mobile.png',fullPage:true});
+  await page.locator('#logout').click();assert.equal(await page.locator('#workspace').isVisible(),false);
+  assert.deepEqual(errors,[]);console.log('PASS: login, unsafe text, 2305-point pagination, CSV, playback, responsive width, assignment, search, areas, metadata XSS, logout; no browser errors');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

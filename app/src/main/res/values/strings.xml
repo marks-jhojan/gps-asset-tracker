@@ -1,0 +1,32 @@
+<resources><string name="app_name">AssetTracker</string><string name="managed_server">Servidor HTTPS</string><string name="managed_token">Credencial del dispositivo</string><string name="managed_tracking">Seguimiento habilitado</string>
+    <string name="screen_label_1">ASSET TRACKER</string>
+    <string name="screen_label_2">Servicio de Monitoreo Automatizado de Flota</string>
+    <string name="screen_label_3">DISPOSITIVO</string>
+    <string name="screen_label_4">Modelo: —</string>
+    <string name="screen_label_5">Sistema: —</string>
+    <string name="screen_label_6">ID Dispositivo: -</string>
+    <string name="screen_label_7">UBICACIÓN GPS</string>
+    <string name="screen_label_8">Comprobando estado</string>
+    <string name="screen_label_9">Latitud: -</string>
+    <string name="screen_label_10">Longitud: -</string>
+    <string name="screen_label_11">Precisión: -</string>
+    <string name="screen_label_12">Velocidad: -</string>
+    <string name="screen_label_13">Proveedor: -</string>
+    <string name="screen_label_14">Última: -</string>
+    <string name="screen_label_15">ESTADO DEL SISTEMA</string>
+    <string name="screen_label_16">Batería: -%</string>
+    <string name="screen_label_17">Cargando: No</string>
+    <string name="screen_label_18">Conectividad: DESCONECTADO</string>
+    <string name="screen_label_19">ALMACENAMIENTO &amp; SERVIDOR</string>
+    <string name="screen_label_20">Pendientes: 0</string>
+    <string name="screen_label_21">Total Local: 0</string>
+    <string name="screen_label_22">ALGORITMO GEOGRÁFICO DE FRECUENCIA</string>
+    <string name="screen_label_23">• Adaptación Dinámica por Velocidad Activa\n• Filtro de Supresión de Micropuntos (&lt;12m)</string>
+    <string name="screen_label_24">INICIAR / REANUDAR</string>
+    <string name="screen_label_25">DETENER (ADMINISTRACIÓN)</string>
+    <string name="screen_label_26">CONFIGURAR SERVIDOR Y CREDENCIAL</string>
+    <string name="screen_label_27">PERMISOS PARA REINICIAR</string>
+    <string name="screen_label_28">AJUSTAR AHORRO DE BATERÍA</string>
+    <string name="screen_label_29">FORZAR SINCRONIZACIÓN AHORA</string>
+    <string name="screen_label_30">AssetTracker</string>
+</resources>

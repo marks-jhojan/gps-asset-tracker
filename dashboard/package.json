@@ -1,0 +1,11 @@
+{
+  "name": "asset-tracker-dashboard-tests",
+  "private": true,
+  "version": "1.2.0",
+  "scripts": {
+    "test": "node tests/browser_test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
